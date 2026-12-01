@@ -136,7 +136,7 @@ function poster(x){
    :`<div class="np ${NPC[x.id%3]}"><span class="y">${x.d.slice(0,4)}</span><span class="t">${esc(x.t.length>44?x.t.slice(0,43)+'…':x.t)}</span><span class="k">K-PHILHARMONIC ORCHESTRA</span></div>`;
 }
 function card(x,i,plain){
-  return `<a class="card ${plain===true?'':'rv'}" style="--d:${(i%5)*.06}s" href="/performance/${x.s}/">
+  return `<a class="card ${plain===true?'':'rv'}" style="--d:${(i%5)*.06}s" href="/performance-${x.s}">
     <div class="im">${poster(x)}<span class="st ${isLive(x)?'live':''}">${isLive(x)?'예정':'종료'}</span></div>
     <div class="d">${fd(x)}</div><div class="t">${esc(x.t)}</div><div class="v">${esc(x.v||'')}</div></a>`;
 }
@@ -149,26 +149,26 @@ const hid=f=>E.find(f).id;
 const HERO=[{k:'G5',id:hid(x=>x.d==='2026-10-30')},{k:'F4',id:hid(x=>x.p==='P7')},{k:'F26',id:hid(x=>x.p==='P5')},{k:'F24',id:hid(x=>x.d==='2026-02-21')}];
 function pgHome(){
   const liveHtml=LIVE.length?car(LIVE.map((x,i)=>card(x,i,true)).join(''))
-   :`<div class="empty rv"><b>다음 공연을 준비하고 있습니다</b>새로운 공연 일정이 확정되면 이곳에서 가장 먼저 안내해 드립니다.<br><a class="pill dark" style="margin-top:18px" href="/contact/">공연 · 초청 문의</a></div>`;
+   :`<div class="empty rv"><b>다음 공연을 준비하고 있습니다</b>새로운 공연 일정이 확정되면 이곳에서 가장 먼저 안내해 드립니다.<br><a class="pill dark" style="margin-top:18px" href="/contact">공연 · 초청 문의</a></div>`;
   return `<section class="hero" id="hero">
     ${HERO.map((s,i)=>`<div class="sl ${i?'':'on'}">${!i&&HERO_VIDEO?`<video src="${HERO_VIDEO}" poster="${A[s.k]}" autoplay muted loop playsinline></video>`:`<img src="${A[s.k]}" alt="${esc(E[s.id].t)} 공연 사진">`}</div>`).join('')}
     <div class="cap"><div class="wrap" id="hcap"></div></div>
     <div class="dots">${HERO.map((s,i)=>`<button aria-label="슬라이드 ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div>
   </section>
   <section class="blk"><div class="wrap">
-    <div class="sh rv"><div><h2>예정된 공연</h2><p>곧 만날 수 있는 케이필하모닉오케스트라의 무대</p></div><a class="more" href="/upcoming/">전체 보기 →</a></div>
+    <div class="sh rv"><div><h2>예정된 공연</h2><p>곧 만날 수 있는 케이필하모닉오케스트라의 무대</p></div><a class="more" href="/upcoming">전체 보기 →</a></div>
     ${liveHtml}
   </div></section>
   <section class="blk navy"><div class="wrap">
-    <div class="sh rv"><div><h2>지난 공연</h2><p>케이필하모닉오케스트라가 걸어온 무대</p></div><a class="more" href="/past/">전체 보기 →</a></div>
+    <div class="sh rv"><div><h2>지난 공연</h2><p>케이필하모닉오케스트라가 걸어온 무대</p></div><a class="more" href="/past">전체 보기 →</a></div>
     ${car(PAST.filter(x=>x.p).slice(0,15).map((x,i)=>card(x,i,true)).join(''))}
   </div></section>
   <section class="blk"><div class="wrap">
-    <div class="sh rv"><div><h2>공연 사진</h2><p>무대 위의 순간들</p></div><a class="more" href="/gallery/">전체 보기 →</a></div>
+    <div class="sh rv"><div><h2>공연 사진</h2><p>무대 위의 순간들</p></div><a class="more" href="/gallery">전체 보기 →</a></div>
     ${car(PHOTOS.map((p,i)=>`<figure data-lb="${i}"><img loading="lazy" src="${A[p.k]}" alt="${esc(p.x.t)}"></figure>`).join(''),'sq')}
   </div></section>
   <section class="blk violet"><div class="wrap">
-    <div class="sh rv"><div><h2>공연 영상</h2><p>영상으로 만나는 케이필하모닉오케스트라</p></div><a class="more" href="/videos/">전체 보기 →</a></div>
+    <div class="sh rv"><div><h2>공연 영상</h2><p>영상으로 만나는 케이필하모닉오케스트라</p></div><a class="more" href="/videos">전체 보기 →</a></div>
     <div class="vgrid">${VIDEOS.slice(0,4).map((v,i)=>`<a class="vc rv" style="--d:${i*.06}s" data-vid="${i}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${esc(v.t)} 공연 영상" onerror="this.remove()"></div><div class="d">${v.d}</div><div class="t">${esc(v.t)}</div><div class="v">${esc(v.v||'')}</div></a>`).join('')}</div>
   </div></section>
   <section class="blk cream"><div class="wrap about">
@@ -176,10 +176,10 @@ function pgHome(){
       <p class="sub1">지역사회와 호흡하며 음악으로 세상에 온기를 전하는 오케스트라</p>
       <p>2018년 창단한 케이필하모닉오케스트라(K-필하모닉오케스트라)는 클래식 음악의 높은 문턱을 낮추고, 누구나 일상 속에서 문화적 감동을 누릴 수 있도록 앞장서는 전문 예술 단체입니다. 국내외 무대에서 실력을 인정받은 전문 연주자들이 오페라와 교향곡부터 크로스오버, 대중음악 협업까지 폭넓은 무대를 선보입니다.</p>
       <p>천안예술의전당, 청와대, 경주예술의전당, 영등포아트홀 등 전국의 공연장과 지역 축제에서 연주해 왔으며, 태안예술가곡제를 주관해 한국 가곡의 활성화에 힘쓰고 있습니다. 학교로 찾아가는 오케스트라와 장애인의 날 기념공연 등 문화 나눔 무대로 지역사회와 함께합니다.</p>
-      <div style="margin-top:22px"><a class="pill dark" href="/about/">오케스트라 소개</a></div></div>
+      <div style="margin-top:22px"><a class="pill dark" href="/about">오케스트라 소개</a></div></div>
     <div class="ph2 rv" style="--d:.12s;aspect-ratio:3/2"><img loading="lazy" src="${A.G5}" alt="케이필하모닉오케스트라"></div>
   </div></section>
-  <section class="blk"><div class="wrap"><div class="band rv"><div><h2>음악으로 꿈꾸는 아름다운 세상,<br>후원으로 함께해 주세요</h2><p>여러분의 후원은 더 많은 관객에게 클래식을 전하는 힘이 됩니다.</p></div><a class="pill white" href="/support/">후원회 가입 안내 →</a></div></div></section>`;
+  <section class="blk"><div class="wrap"><div class="band rv"><div><h2>음악으로 꿈꾸는 아름다운 세상,<br>후원으로 함께해 주세요</h2><p>여러분의 후원은 더 많은 관객에게 클래식을 전하는 힘이 됩니다.</p></div><a class="pill white" href="/support">후원회 가입 안내 →</a></div></div></section>`;
 }
 function pgAbout(){
   return head('오케스트라 소개','오케스트라 소개','케이필하모닉오케스트라 · K-필하모닉오케스트라 · K-Philharmonic Orchestra')+
@@ -211,12 +211,12 @@ function pgHistory(){
    ${years.map(y=>`<div class="yr rv" id="y${y}"><h3>${y}</h3><ul>${ys[y].sort((a,b)=>dt(b.d)-dt(a.d)||b.id-a.id).map(x=>{
      const md=x.dm?x.d.slice(0,7).replace('-','.'):fd(x);
      const body=`<b>${esc(x.t)}</b>${x.v?`<span>${esc(x.v)}</span>`:''}`;
-     return `<li><time>${md}</time><div>${x.k==='m'?body:`<a href="/performance/${x.s}/">${body}</a>`}</div></li>`}).join('')}</ul></div>`).join('')}
+     return `<li><time>${md}</time><div>${x.k==='m'?body:`<a href="/performance-${x.s}">${body}</a>`}</div></li>`}).join('')}</ul></div>`).join('')}
   </div></section>`;
 }
 function pgOrg(){
   const [kim,young,yeo,na,jh,pd,lee]=PEOPLE;
-  const nd=(p,c='')=>`<a class="node ${c}" href="/members/"><small>${p.r}</small><b>${p.n}</b></a>`;
+  const nd=(p,c='')=>`<a class="node ${c}" href="/members"><small>${p.r}</small><b>${p.n}</b></a>`;
   return head('오케스트라 소개','조직도','케이필하모닉오케스트라의 조직 구성입니다.')+
   `<section class="blk" style="padding-top:20px"><div class="wrap">
     <div class="org rv">${nd(kim,'lead')}<div class="stem"></div>
@@ -257,7 +257,7 @@ const PER=20;
 function pgPast(page){
   page=Math.max(1,parseInt(page)||1);
   const pages=Math.max(1,Math.ceil(PAST.length/PER));page=Math.min(page,pages);
-  const items=PAST.slice((page-1)*PER,page*PER);const pg=n=>n<=1?'/past/':`/past/${n}/`;
+  const items=PAST.slice((page-1)*PER,page*PER);const pg=n=>n<=1?'/past':`/past-${n}`;
   return head('공연','지난 공연','케이필하모닉오케스트라가 걸어온 무대입니다. 포스터를 누르면 상세 정보를 볼 수 있습니다.')+
   `<section class="blk" style="padding-top:20px"><div class="wrap">
     <div class="grid5 fix">${items.map(card).join('')}</div>
@@ -267,7 +267,7 @@ function pgPast(page){
 function pgUpcoming(){
   return head('공연','예정된 공연','곧 만날 수 있는 케이필하모닉오케스트라의 무대입니다.')+
   `<section class="blk" style="padding-top:20px"><div class="wrap">
-    ${LIVE.length?`<div class="grid5 fix">${LIVE.map(card).join('')}</div>`:`<div class="empty rv"><b>현재 예정된 공연이 없습니다</b>새로운 공연 일정이 확정되면 안내해 드리겠습니다.<br><a class="pill dark" style="margin-top:18px" href="/past/">지난 공연 보기</a></div>`}
+    ${LIVE.length?`<div class="grid5 fix">${LIVE.map(card).join('')}</div>`:`<div class="empty rv"><b>현재 예정된 공연이 없습니다</b>새로운 공연 일정이 확정되면 안내해 드리겠습니다.<br><a class="pill dark" style="margin-top:18px" href="/past">지난 공연 보기</a></div>`}
   </div></section>`;
 }
 function pgDetail(id){
@@ -275,14 +275,14 @@ function pgDetail(id){
   const i=ALL.indexOf(x),pv=ALL[i+1],nx=ALL[i-1];
   const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
   const ph=(x.f||[]).map(k=>{const n=PHOTOS.findIndex(p=>p.k===k);return `<figure data-lb="${n}"><img loading="lazy" src="${A[k]}" alt="${esc(x.t)}"></figure>`}).join('');
-  return `<div class="wrap ph" style="padding-bottom:0;padding-top:28px"><div class="crumb">공연 / <a href="${isLive(x)?'/upcoming/':'/past/'}">${isLive(x)?'예정된 공연':'지난 공연'}</a></div></div>
+  return `<div class="wrap ph" style="padding-bottom:0;padding-top:28px"><div class="crumb">공연 / <a href="${isLive(x)?'/upcoming':'/past'}">${isLive(x)?'예정된 공연':'지난 공연'}</a></div></div>
   <section class="blk" style="padding-top:16px"><div class="wrap detail">
     <div class="po rv">${poster(x)}</div>
     <div class="rv" style="--d:.1s"><span class="pill ${isLive(x)?'accent':'line'}" style="height:34px;font-size:13px;padding:0 14px;cursor:default">${isLive(x)?'예정된 공연':'지난 공연'}</span>
       <h1 style="margin-top:14px">${esc(x.t)}</h1>
       <dl class="dl">${row('일시',fdl(x))}${row('장소',x.v)}${row('출연',x.c)}${row('주최·주관',x.o)}${row('연주','케이필하모닉오케스트라')}</dl>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:26px">
-        ${pv?`<a class="pill line" href="/performance/${pv.s}/">← 이전 공연</a>`:''}${nx?`<a class="pill line" href="/performance/${nx.s}/">다음 공연 →</a>`:''}<a class="pill dark" href="${isLive(x)?'/upcoming/':'/past/'}">목록</a></div>
+        ${pv?`<a class="pill line" href="/performance-${pv.s}">← 이전 공연</a>`:''}${nx?`<a class="pill line" href="/performance-${nx.s}">다음 공연 →</a>`:''}<a class="pill dark" href="${isLive(x)?'/upcoming':'/past'}">목록</a></div>
     </div></div>
     ${ph?`<div class="wrap" style="margin-top:clamp(40px,6vw,80px)"><div class="sh rv"><h2>공연 사진</h2></div><div class="gal rv">${ph}</div></div>`:''}
   </section>`;
@@ -292,12 +292,12 @@ function pgGallery(sel){
   const g=groups.find(x=>x.s===sel);
   if(!g)return head('소식과 정보','공연 사진','공연을 누르면 해당 공연의 사진을 모두 볼 수 있습니다.')+
   `<section class="blk" style="padding-top:10px"><div class="wrap"><div class="vgrid">
-    ${groups.map((x,i)=>`<a class="vc ab rv" style="--d:${(i%4)*.06}s" href="/gallery/${x.s}/"><div class="im"><img loading="lazy" src="${A[x.f[0]]}" alt="${esc(x.t)} 공연 사진"><span class="cnt">사진 ${x.f.length}장</span></div><div class="d">${fd(x)}</div><div class="t">${esc(x.t)}</div><div class="v">${esc(x.v||'')}</div></a>`).join('')}
+    ${groups.map((x,i)=>`<a class="vc ab rv" style="--d:${(i%4)*.06}s" href="/gallery-${x.s}"><div class="im"><img loading="lazy" src="${A[x.f[0]]}" alt="${esc(x.t)} 공연 사진"><span class="cnt">사진 ${x.f.length}장</span></div><div class="d">${fd(x)}</div><div class="t">${esc(x.t)}</div><div class="v">${esc(x.v||'')}</div></a>`).join('')}
   </div></div></section>`;
   const list=PHOTOS.map((p,i)=>({...p,i})).filter(p=>p.x.id==g.id);
   return head('소식과 정보 / 공연 사진',esc(g.t),fd(g)+(g.v?' · '+esc(g.v):''))+
   `<section class="blk" style="padding-top:6px"><div class="wrap">
-    <div class="rv" style="margin-bottom:20px"><a class="pill line" href="/gallery/">← 공연 사진 목록</a></div>
+    <div class="rv" style="margin-bottom:20px"><a class="pill line" href="/gallery">← 공연 사진 목록</a></div>
     <div class="gal">${list.map((p,n)=>`<figure class="rv" style="--d:${(n%4)*.05}s" data-lb="${p.i}"><img loading="lazy" src="${A[p.k]}" alt="${esc(p.x.t)}"></figure>`).join('')}</div>
   </div></section>`;
 }
@@ -331,7 +331,7 @@ function pgSupport(){
       <article class="rv" style="--d:.1s"><div class="n">02</div><h3>기업 · 단체 후원</h3><p>기업의 사회공헌 활동과 연계한 공연 협찬, 임직원·고객 초청 음악회 등 맞춤형 파트너십을 제안해 드립니다.</p></article>
       <article class="rv" style="--d:.2s"><div class="n">03</div><h3>나눔 공연 후원</h3><p>학교로 찾아가는 오케스트라, 장애인의 날 기념공연 등 문화 나눔 무대를 함께 만들어 주세요.</p></article>
     </div>
-    <div class="band rv" style="margin-top:clamp(30px,4vw,56px)"><div><h2>후원 문의</h2><p>후원 방법과 절차는 아래 연락처로 문의해 주시면 자세히 안내해 드립니다.<br>TEL 02-6925-5826 · kphilorchestra@gmail.com</p></div><a class="pill white" href="/contact/">후원 문의하기 →</a></div>
+    <div class="band rv" style="margin-top:clamp(30px,4vw,56px)"><div><h2>후원 문의</h2><p>후원 방법과 절차는 아래 연락처로 문의해 주시면 자세히 안내해 드립니다.<br>TEL 02-6925-5826 · kphilorchestra@gmail.com</p></div><a class="pill white" href="/contact">후원 문의하기 →</a></div>
   </div></section>`;
 }
 function pgContact(){
@@ -355,9 +355,9 @@ function pgContact(){
 
 /* ================= ROUTER ================= */
 const SITE='https://kphilharmonicorchestra.com';
-const U=p=>p?'/'+p.replace(/^\/+|\/+$/g,'')+'/':'/';
-function pg404(){return head('안내','페이지를 찾을 수 없습니다','주소가 바뀌었거나 없는 페이지입니다.')+`<section class="blk" style="padding-top:20px"><div class="wrap"><div class="empty"><b>찾으시는 페이지가 없습니다</b>아래 버튼으로 첫 화면이나 공연 목록으로 이동해 주세요.<br><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="pill dark" href="/">홈으로</a><a class="pill line" href="/past/">지난 공연</a></div></div></div></section>`}
-function curRoute(){if(window.__ROUTE!=null)return String(window.__ROUTE);return decodeURIComponent(location.pathname).replace(/index\.html$/,'').replace(/^\/+|\/+$/g,'')}
+const U=p=>{p=String(p||'').replace(/^\/+|\/+$/g,'');return p?'/'+p.replace(/\//g,'-'):'/'};
+function pg404(){return head('안내','페이지를 찾을 수 없습니다','주소가 바뀌었거나 없는 페이지입니다.')+`<section class="blk" style="padding-top:20px"><div class="wrap"><div class="empty"><b>찾으시는 페이지가 없습니다</b>아래 버튼으로 첫 화면이나 공연 목록으로 이동해 주세요.<br><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="pill dark" href="/">홈으로</a><a class="pill line" href="/past">지난 공연</a></div></div></div></section>`}
+function curRoute(){let p=window.__ROUTE!=null?String(window.__ROUTE):decodeURIComponent(location.pathname).replace(/(index)?\.html$/,'').replace(/^\/+|\/+$/g,'');const m=p.match(/^(performance|gallery|past)-(.+)$/);return m?m[1]+'/'+m[2]:p}
 const app=$('#app');let heroT=null;
 function parse(){return curRoute().split('/').filter(Boolean)}
 const PAGES={home:()=>pgHome(),about:()=>pgAbout(),org:()=>pgOrg(),members:()=>pgMembers(),location:()=>pgLocation(),history:()=>pgHistory(),upcoming:()=>pgUpcoming(),
@@ -445,7 +445,7 @@ function hero(){
   const show=n=>{i=(n+HERO.length)%HERO.length;const s=HERO[i];
     sl.forEach((e,k)=>e.classList.toggle('on',k===i));
     dots.forEach((e,k)=>{e.classList.remove('on');if(k===i){void e.offsetWidth;e.classList.add('on')}});
-    cap.innerHTML=`<div class="txt"><p class="ht">${esc(E[s.id].t).replace(/K-필/g,'K\u2011필')}</p></div><div class="txt"><div class="cta"><a class="pill white" href="/performance/${E[s.id].s}/">자세히 보기</a></div></div>`};
+    cap.innerHTML=`<div class="txt"><p class="ht">${esc(E[s.id].t).replace(/K-필/g,'K\u2011필')}</p></div><div class="txt"><div class="cta"><a class="pill white" href="/performance-${E[s.id].s}">자세히 보기</a></div></div>`};
   dots.forEach((d,k)=>d.onclick=()=>{show(k);clearInterval(heroT);heroT=setInterval(()=>show(i+1),6000)});
   show(0);heroT=setInterval(()=>show(i+1),6000);
   let sx=null;const h=$('#hero');h.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
@@ -493,6 +493,7 @@ $('#yy').textContent=new Date().getFullYear();
   if(/^#\/./.test(location.hash)){const p=location.hash.slice(2).split('/').filter(Boolean);
     if((p[0]==='performance'||p[0]==='gallery')&&/^\d+$/.test(p[1]||'')&&E[+p[1]])p[1]=E[+p[1]].s;
     location.replace(U(p.join('/')));return}
+  if(location.pathname.length>1&&/\/$|\/index\.html$/.test(location.pathname)){location.replace(U(curRoute())+location.search);return}
   const L=$('#loader'),first=document.documentElement.classList.contains('ld');
   render();
   if(!first){if(L)L.remove();return}
