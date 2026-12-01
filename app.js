@@ -365,7 +365,7 @@ const PAGES={home:()=>pgHome(),about:()=>pgAbout(),org:()=>pgOrg(),members:()=>p
 function render(){
   const r=parse(),k=r[0]||'home';
   clearInterval(heroT);clearInterval(pcT);
-  if(app.dataset.pre!==r.join('/'))app.innerHTML=`<div class="page">${(PAGES[k]||pg404)(r)}</div>`;
+  if(app.dataset.pre!==r.join('/')){app.innerHTML=`<div class="page">${(PAGES[k]||pg404)(r)}</div>`;try{document.title=window.__meta().title}catch(e){}}
   $('#fab').classList.toggle('show',k!=='home');
   const G={about:'about',org:'about',members:'about',location:'about',history:'perf',upcoming:'perf',past:'perf',performance:'perf',press:'news',notice:'news',gallery:'news',videos:'news',support:'support',contact:'contact'};
   $$('.quick [data-q]').forEach(a=>a.classList.toggle('on',a.dataset.q===G[k]));
